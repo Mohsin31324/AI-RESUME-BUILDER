@@ -15,6 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Restore root Gradle files if missing
+        run: |
+          if [ ! -f "settings.gradle.kts" ]; then
+            echo "cGx1Z2luTWFuYWdlbWVudCB7CiAgICByZXBvc2l0b3JpZXMgWwogICAgICAgIGdvb2dsZSB7CiAgICAgICAgICAgIGNvbnRlbnQgewogICAgICAgICAgICAgICAgaW5jbHVkZUdyb3VwUnVnZXgoImNvbS5hbmRyb2lkLiIpCiAgICAgICAgICAgICAgICBpbmNsdWRlR3JvdXBSdWdleCgiY29tLmdvb2dsZS4iKQogICAgICAgICAgICAgICAgaW5jbHVkZUdyb3VwUnVnZXgoImFuZHJvaWR4LiIpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgbWF2ZW5DZW50cmFsKCkKICAgICAgICBncmFkbGVQbHVnaW5Qb3J0YWwoKQogICAgfQp9CmRlcGVuZGVuY3lSZXNvbHV0aW9uTWFuYWdlbWVudCB7CiAgICByZXBvc2l0b3JpZXNNb2RlLnNldChSZXBvc2l0b3JpZXNNb2RlLkZBSUxfT05fUFJPSkVDVF9SRVBPUykKICAgIHJlcG9zaXRvcmllcyB7CiAgICAgICAgZ29vZ2xlKCkKICAgICAgICBtYXZlbkNlbnRyYWwoKQogICAgfQp9CnJvb3RQcm9qZWN0Lm5hbWUgPSAiQUlSZXN1bWVCdWlsZGVyIgppbmNsdWRlKCI6YXBwIikK" | base64 -d > settings.gradle.kts
+          fi
+
+          if [ ! -f "build.gradle.kts" ]; then
+            echo "cGx1Z2lucyB7CiAgICBpZCgiY29tLmFuZHJvaWQuYXBwbGljYXRpb24iKSB2ZXJzaW9uICI4LjUuMiIgYXBwbHkgZmFsc2UKICAgIGlkKCJvcmcuanRicmFpbnMua290bGluLmFuZHJvaWQiKSB2ZXJzaW9uICIxLjkuMjQiIGFwcGx5IGZhbHNlCn0K" | base64 -d > build.gradle.kts
+          fi
+
+          if [ ! -f "gradle.properties" ]; then
+            printf "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nkotlin.code.style=official\nandroid.nonTransitiveRClass=true\n" > gradle.properties
+          fi
+
+          mkdir -p app/src/main/java/com/airesume/builder
+          if [ ! -f "app/build.gradle.kts" ]; then
+            echo "cGx1Z2lucyB7CiAgICBpZCgiY29tLmFuZHJvaWQuYXBwbGljYXRpb24iKQogICAgaWQoIm9yZy5qZXRicmFpbnMua290bGluLmFuZHJvaWQiKQp9CgphbmRyb2lkIHsKICAgIG5hbWVzcGFjZSA9ICJjb20uYWlyZXN1bWUuYnVpbGRlciIKICAgIGNvbXBpbGVTZGsgPSAzNAoKICAgIGRlZmF1bHRDb25maWcgewogICAgICAgIGFwcGxpY2F0aW9uSWQgPSAiY29tLmFpcmVzdW1lLmJ1aWxkZXIiCiAgICAgICAgbWluU2RrID0gMjYKICAgICAgICB0YXJnZXRTZGsgPSAzNAogICAgICAgIHZlcnNpb25Db2RlID0gMgogICAgICAgIHZlcnNpb25OYW1lID0gIjIuMC4wLWxpcXVpZCIKICAgIH0KCiAgICBzaWduaW5nQ29uZmlncyB7CiAgICAgICAgY3JlYXRlKCJmaXhlZFJlbGVhc2UiKSB7CiAgICAgICAgICAgIHN0b3JlRmlsZSA9IGZpbGUoImtleXN0b3JlL3JlbGVhc2UuanRzIikKICAgICAgICAgICAgc3RvcmVQYXNzd29yZCA9ICJBaVJlc3VtZUZpeGVkMjAyNiEiCiAgICAgICAgICAgIGtleUFsaWFzID0gImFpcmVzdW1lX2ZpeGVkX2tleSIKICAgICAgICAgICAga2V5UGFzc3dvcmQgPSAiQWlSZXN1bWVGaXhlZDIwMjYhIgogICAgICAgIH0KICAgIH0KCiAgICBidWlsZFR5cGVzIHsKICAgICAgICByZWxlYXNlIHsKICAgICAgICAgICAgaXNNaW5pZnlFbmFibGVkID0gZmFsc2UKICAgICAgICAgICAgc2lnbmluZ0NvbmZpZyA9IHNpZ25pbmdDb25maWdzLmdldEJ5TmFtZSgiZml4ZWRSZWxlYXNlIikKICAgICAgICB9CiAgICB9CgogICAgY29tcGlsZU9wdGlvbnMgewogICAgICAgIHNvdXJjZUNvbXBhdGliaWxpdHkgPSBKYXZhVmVyc2lvbi5WRVJTSU9OXzE3CiAgICAgICAgdGFyZ2V0Q29tcGFhdGliaWxpdHkgPSBKYXZhVmVyc2lvbi5WRVJTSU9OXzE3CiAgICB9CgogICAga290bGluT3B0aW9ucyB7CiAgICAgICAganZtVGFyZ2V0ID0gIjE3IgogICAgfQoKICAgIGJ1aWxkRmVhdHVyZXMgewogICAgICAgIGNvbXBvc2UgPSB0cnVlCiAgICB9CgogICAgY29tcG9zZU9wdGlvbnMgewogICAgICAgIGtvdGxpbkNvbXBpbGVyRXh0ZW5zaW9uVmVyc2lvbiA9ICIxLjUuMTQiCiAgICB9Cn0KCmRlcGVuZGVuY3lzIHsKICAgIGltcG9ydGVudGF0aW9uKCJhbndyb2lkeC5jb3JlOmNvcmUta3R4OjEuMTMuMSIpCiAgICBpbXBsZW1lbnRhdGlvbigiYW5kcm9pZC5saWZlY3ljbGU6bGlmZXN5Y2xlLXJ1bnRpbWUta3R4OjIuOC40IikKICAgIGltcG9ydGVudGF0aW9uKCJhbmRyb2lkLmFjdGl2aXR5OmFjdGl2aXR5LWNvbXBvc2U6MS45LjEiKQogICAgaW1wbGVtZW50YXRpb24ocGxhdGZvcm0oImFuZHJvaWQuY29tcG9zZTpjb21wb3NlLWJvbToyMDI0LjA2LjAwIikpCiAgICBpbXBsZW1lbnRhdGlvbigiYW5kcm9pZC51aTp1aSIpCiAgICBpbXBsZW1lbnRhdGlvbigiYW5kcm9pZC5tYXRlcmlhbDM6bWF0ZXJpYWwzIikKICAgIGltcGVudGF0aW9uKCJhbmRyb2lkLm1hdGVyaWFsOm1hdGVyaWFsLWljb25zLWV4dGVuZGVkIikKfQo=" | base64 -d > app/build.gradle.kts
+          fi
+
+          ls -la
+
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
